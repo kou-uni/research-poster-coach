@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>研究ポスター 記入例 — 敬語×LLM</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="poster.css">
+</head>
+<body>
+<!-- 記入例（架空学生「敬語×LLM」）。文体・分量の基準として参照する。 -->
+<div class="poster">
+
+  <header class="poster__header">
+    <div class="brand">
+      <span class="brand__logo">web3/AI</span>
+      <span class="brand__event">CHIBATECH PROTOTYPE · 2026.07.16</span>
+    </div>
+    <div class="brand__meta">千葉工業大学「総合科学特論 web3・AI概論」</div>
+  </header>
+
+  <section class="hero">
+    <div class="hero__badges">
+      <span class="tag tag--pink">B 研究 / 実験・検証</span>
+      <span class="tag tag--outline">LLM評価 · プロンプト言語</span>
+    </div>
+    <h1 class="hero__title">「AIには失礼に聞く方が正確」は、日本語でも本当か</h1>
+    <p class="hero__tagline">
+      <span class="tagline__who">日本語×現行モデルでは</span>
+      <span class="tagline__what">失礼な言い方の優位は</span>
+      <span class="tagline__how">再現せず、侮辱だけが精度を下げた</span>
+    </p>
+    <div class="hero__visual">
+      <span class="ph">メイングラフ: 口調（丁寧/タメ口/失礼/侮辱）× 正答率（n=250, ±SD）</span>
+    </div>
+  </section>
+
+  <div class="two-col">
+    <section class="card card--bug">
+      <h2 class="section__title">
+        <span class="section__num">01</span>
+        <span class="section__name">違和感の原点</span>
+        <span class="section__sub">あれ、おかしくない？</span>
+        <span class="badge badge--must">必須</span>
+      </h2>
+      <p class="quote quote--bug">
+        「友人のタメ口プロンプトの方が、私の丁寧文より正答した」
+      </p>
+      <ul class="bullet-list">
+        <li>課題演習中、同じ問いを丁寧文とタメ口で投げたら、タメ口が当たった場面を数回見た</li>
+        <li>定説「AIには失礼に聞く方が正確」は主に英語の実験。日本語で本当かは確かめていない</li>
+      </ul>
+    </section>
+
+    <section class="card card--solution">
+      <h2 class="section__title">
+        <span class="section__num">02</span>
+        <span class="section__name">問い・仮説</span>
+        <span class="section__sub">確かめる価値</span>
+        <span class="badge badge--must">必須</span>
+      </h2>
+      <p class="quote quote--solution">
+        仮説: 日本語では「ぞんざいな言い方の優位」は再現しない。これが分かると、日本語プロンプトの書き方の指針が変わる。
+      </p>
+      <div class="how__visual">
+        <span class="ph">先行研究は割れている（英語で優位あり/なし両方）・日本語×現行モデルは未検証</span>
+      </div>
+    </section>
+  </div>
+
+  <section class="traction">
+    <h2 class="section__title traction__title">
+      <span class="section__num">03</span>
+      <span class="section__name">結果</span>
+      <span class="section__sub">実験で確かめた（n・ばらつき必須）</span>
+      <span class="badge badge--must">必須</span>
+    </h2>
+    <div class="traction__grid">
+      <div class="metric"><span class="metric__num">250</span><span class="metric__label">試行数 n</span></div>
+      <div class="metric"><span class="metric__num">+0.4%</span><span class="metric__label">失礼−丁寧の差（有意でない）</span></div>
+      <div class="metric"><span class="metric__num">±3.1</span><span class="metric__label">ばらつき（%pt, SD）</span></div>
+      <div class="metric"><span class="metric__num">4×1</span><span class="metric__label">口調条件 × モデル</span></div>
+    </div>
+    <div class="traction__body">
+      <div class="ba-compare">
+        <div class="ba-side ba-side--before"><span class="ba__label">ベースライン(丁寧)</span><span class="ba__figure">正答率 78.0%</span></div>
+        <div class="ba-arrow">→</div>
+        <div class="ba-side ba-side--after"><span class="ba__label">失礼</span><span class="ba__figure">78.4%（差は誤差内）</span></div>
+      </div>
+      <blockquote class="user-voice">
+        「日本語では"失礼優位"は再現せず、侮辱条件だけが有意に下がった」
+        <cite>— n=250 / 選択式QAタスク・単一モデル</cite>
+      </blockquote>
+    </div>
+  </section>
+
+  <div class="two-col">
+    <section class="card card--tech">
+      <h2 class="section__title">
+        <span class="section__num">04</span>
+        <span class="section__name">実験設計・方法</span>
+        <span class="section__sub">変える／固定／比べる／測る</span>
+        <span class="badge badge--rec">推奨</span>
+      </h2>
+      <div class="tech__arch">
+        <span class="ph">条件表: 口調4水準 × 同一問題250問（順序ランダム化）</span>
+      </div>
+      <ul class="tech__stack">
+        <li><code>変える</code>口調（丁寧／タメ口／失礼／侮辱）</li>
+        <li><code>固定</code>問題文・モデル・温度・採点基準</li>
+        <li><code>比べる</code>丁寧をベースライン</li>
+        <li><code>測る</code>正答率（自動採点＋人手照合）</li>
+      </ul>
+    </section>
+
+    <section class="card card--learned">
+      <h2 class="section__title">
+        <span class="section__num">05</span>
+        <span class="section__name">予想が外れたこと</span>
+        <span class="section__sub">切り分けが力の証明</span>
+        <span class="badge badge--must">必須</span>
+      </h2>
+      <div class="learned__block learned__block--failed">
+        <span class="learned__label learned__label--failed">✗ 予想と違った</span>
+        <p>「侮辱ほど単調に下がる」と予想したが、劣化は「回答拒否」だけでは説明できなかった</p>
+      </div>
+      <div class="learned__block learned__block--won">
+        <span class="learned__label learned__label--won">✓ 切り分けて分かった</span>
+        <p>拒否回答を除外しても差は残存→拒否以外の要因（指示追従の低下）が示唆。断定はせず「まだ仮説」と明記</p>
+      </div>
+    </section>
+  </div>
+
+  <section class="next">
+    <h2 class="section__title next__title">
+      <span class="section__num">06</span>
+      <span class="section__name">次の問い</span>
+      <span class="section__sub">反証条件と次の検証</span>
+      <span class="badge badge--rec-strong">強く推奨</span>
+    </h2>
+    <p class="next__body">
+      この結果は「選択式タスク×単一モデル」までしか言えない ／ 生成タスク・複数モデルで再検証 ／ 一番安く覆すなら別モデル1つで同条件を回す
+    </p>
+  </section>
+
+  <footer class="poster__footer">
+    <div class="team">
+      <div class="team__photo"><span class="ph">顔写真</span></div>
+      <div class="team__info">
+        <div class="team__name-row"><div class="team__name">敬語 太郎</div><span class="badge badge--must badge--small">必須</span></div>
+        <div class="team__affiliation">千葉工業大学 情報変革科学部 3年</div>
+        <div class="team__contact">keigo.taro@example.ac.jp · @keigo_lab</div>
+        <div class="team__pitch"><span class="pitch__label">話したいこと</span>日本語LLM評価の実務応用について話したいです</div>
+      </div>
+    </div>
+    <div class="qrs">
+      <div class="qr"><div class="qr__code">QR</div><span class="qr__label">再現パッケージ (GitHub)</span></div>
+      <div class="qr"><div class="qr__code">QR</div><span class="qr__label">連絡先/SNS</span></div>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>

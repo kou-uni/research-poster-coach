@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>CHIBATECH PROTOTYPE — Research Poster (A4)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="poster.css">
+</head>
+<body>
+<!--
+  === 使い方（研究ポスター）===
+  1. {{ここを書く}} を対話で確定した内容に置き換える（1枠ずつ）
+  2. 埋める順: 03 結果 → 05 予想が外れたこと → 01 違和感 の順
+  3. 裸の数字は禁止。結果には必ず n・ばらつき(±) を添える。ベースライン無しは「やってみた」
+  4. 図が主役。メイングラフは figures/main_result.png に置き <img src="figures/main_result.png"> で差す
+  5. 印刷: Cmd+P → A4縦 → 余白なし → 詳細設定 → 背景グラフィック: ON → PDF保存
+-->
+
+<div class="poster">
+
+  <!-- ============ HEADER ============ -->
+  <header class="poster__header">
+    <div class="brand">
+      <span class="brand__logo">web3/AI</span>
+      <span class="brand__event">CHIBATECH PROTOTYPE · 2026.07.16</span>
+    </div>
+    <div class="brand__meta">千葉工業大学「総合科学特論 web3・AI概論」</div>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="hero__badges">
+      <span class="tag tag--pink">B 研究 / 実験・検証</span>
+      <span class="tag tag--outline">{{分野: 例) LLM評価 · プロンプト · エージェント}}</span>
+    </div>
+    <h1 class="hero__title">{{研究テーマ}}</h1>
+    <p class="hero__tagline">
+      <span class="tagline__who">{{どんな条件で}}</span>
+      <span class="tagline__what">{{何が}}</span>
+      <span class="tagline__how">{{どうだと分かったか（一言の発見・結論文）}}</span>
+    </p>
+    <div class="hero__visual">
+      <span class="ph">メイングラフ（主結果の図）&lt;img src="figures/main_result.png"&gt;</span>
+    </div>
+  </section>
+
+  <!-- ============ 01 違和感 / 02 問い・仮説 ============ -->
+  <div class="two-col">
+    <section class="card card--bug">
+      <h2 class="section__title">
+        <span class="section__num">01</span>
+        <span class="section__name">違和感の原点</span>
+        <span class="section__sub">あれ、おかしくない？</span>
+        <span class="badge badge--must">必須</span>
+      </h2>
+      <p class="quote quote--bug">
+        「{{__を見ていて、定説と違う__に気づいた}}」
+      </p>
+      <ul class="bullet-list">
+        <li>{{いつ・どこで・何を見ていたか（具体的な瞬間）}}</li>
+        <li>{{定説・教科書ではどう説明されているか}}</li>
+      </ul>
+    </section>
+
+    <section class="card card--solution">
+      <h2 class="section__title">
+        <span class="section__num">02</span>
+        <span class="section__name">問い・仮説</span>
+        <span class="section__sub">確かめる価値</span>
+        <span class="badge badge--must">必須</span>
+      </h2>
+      <p class="quote quote--solution">
+        {{__という条件では、__が再現しない（と仮説を立てた）／これが分かると__の判断が変わる}}
+      </p>
+      <div class="how__visual">
+        <span class="ph">位置づけ / 先行研究の主張値（出典つき）</span>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ 03 結果 (★最重要・図が主役) ============ -->
+  <section class="traction">
+    <h2 class="section__title traction__title">
+      <span class="section__num">03</span>
+      <span class="section__name">結果</span>
+      <span class="section__sub">実験で確かめた（n・ばらつき必須）</span>
+      <span class="badge badge--must">必須</span>
+    </h2>
+
+    <div class="traction__grid">
+      <div class="metric">
+        <span class="metric__num">{{XX}}</span>
+        <span class="metric__label">試行数 n</span>
+      </div>
+      <div class="metric">
+        <span class="metric__num">{{+XX%}}</span>
+        <span class="metric__label">主結果（差・効果量）</span>
+      </div>
+      <div class="metric">
+        <span class="metric__num">±{{XX}}</span>
+        <span class="metric__label">ばらつき（SD/信頼区間）</span>
+      </div>
+      <div class="metric">
+        <span class="metric__num">{{XX}}</span>
+        <span class="metric__label">条件数 / モデル数</span>
+      </div>
+    </div>
+
+    <div class="traction__body">
+      <div class="ba-compare">
+        <div class="ba-side ba-side--before">
+          <span class="ba__label">ベースライン</span>
+          <span class="ba__figure">{{比較対象の値}}</span>
+        </div>
+        <div class="ba-arrow">→</div>
+        <div class="ba-side ba-side--after">
+          <span class="ba__label">実験条件</span>
+          <span class="ba__figure">{{結果の値}}</span>
+        </div>
+      </div>
+      <blockquote class="user-voice">
+        「{{○○条件では効果が消えた（主結果を1文で）}}」
+        <cite>— n={{XX}} / {{測定条件・タスク}}</cite>
+      </blockquote>
+    </div>
+
+  </section>
+
+  <!-- ============ 04 実験設計 / 05 予想が外れた ============ -->
+  <div class="two-col">
+    <section class="card card--tech">
+      <h2 class="section__title">
+        <span class="section__num">04</span>
+        <span class="section__name">実験設計・方法</span>
+        <span class="section__sub">変える／固定／比べる／測る</span>
+        <span class="badge badge--rec">推奨</span>
+      </h2>
+      <div class="tech__arch">
+        <span class="ph">実験フロー図 / 条件表（&lt;img src="figures/design.png"&gt;）</span>
+      </div>
+      <ul class="tech__stack">
+        <li><code>変える</code>{{独立変数（例: 口調）}}</li>
+        <li><code>固定</code>{{統制した条件}}</li>
+        <li><code>比べる</code>{{ベースライン（比較対象）}}</li>
+        <li><code>測る</code>{{評価指標}}</li>
+      </ul>
+    </section>
+
+    <section class="card card--learned">
+      <h2 class="section__title">
+        <span class="section__num">05</span>
+        <span class="section__name">予想が外れたこと</span>
+        <span class="section__sub">切り分けが力の証明</span>
+        <span class="badge badge--must">必須</span>
+      </h2>
+      <div class="learned__block learned__block--failed">
+        <span class="learned__label learned__label--failed">✗ 予想と違った</span>
+        <p>{{__という予想に反し、__だった}}</p>
+      </div>
+      <div class="learned__block learned__block--won">
+        <span class="learned__label learned__label--won">✓ 切り分けて分かった</span>
+        <p>{{疑った原因__を__で確かめ、__と判明（未切り分けは「まだ仮説」と明記）}}</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ 06 次の問い ============ -->
+  <section class="next">
+    <h2 class="section__title next__title">
+      <span class="section__num">06</span>
+      <span class="section__name">次の問い</span>
+      <span class="section__sub">反証条件と次の検証</span>
+      <span class="badge badge--rec-strong">強く推奨</span>
+    </h2>
+    <p class="next__body">
+      {{この結果が言えない範囲__ ／ 次に確かめたい問い__ ／ この結論を一番安く覆せる実験__}}
+    </p>
+  </section>
+
+  <!-- ============ FOOTER (★ 顔写真 + QR 必須) ============ -->
+  <footer class="poster__footer">
+    <div class="team">
+      <div class="team__photo">
+        <span class="ph">顔写真</span>
+      </div>
+      <div class="team__info">
+        <div class="team__name-row">
+          <div class="team__name">{{氏名}}</div>
+          <span class="badge badge--must badge--small">必須</span>
+        </div>
+        <div class="team__affiliation">{{千葉工業大学 __学部 __年 / 社会人受講生}}</div>
+        <div class="team__contact">{{email@example.com}} · {{@x_handle}}</div>
+        <div class="team__pitch">
+          <span class="pitch__label">話したいこと</span>
+          {{採用担当と話したい内容を1行}}
+        </div>
+      </div>
+    </div>
+    <div class="qrs">
+      <div class="qr">
+        <div class="qr__code">QR</div>
+        <span class="qr__label">再現パッケージ (GitHub)</span>
+      </div>
+      <div class="qr">
+        <div class="qr__code">QR</div>
+        <span class="qr__label">連絡先/SNS</span>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+</body>
+</html>
